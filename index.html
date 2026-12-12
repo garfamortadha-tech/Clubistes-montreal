@@ -1,3 +1,8 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Clubistes Montréal</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;600;700&family=Cairo:wght@900&display=swap">
@@ -30,6 +35,62 @@ h2{font-size:clamp(2.8rem,9vw,6rem);margin-bottom:2rem}h2::after{content:"";disp
 .item{background:var(--red);padding:1.6rem;min-height:130px;position:relative;transition:transform .2s;-webkit-mask:radial-gradient(circle 13px at 0 50%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 13px at 100% 50%,#0000 98%,#000) right/51% 100% no-repeat}
 .item:nth-child(even){background:var(--white);color:var(--ink)}.item:hover{transform:translateY(-6px) rotate(-1deg)}
 h3{font-size:1.9rem;border-bottom:2px dashed currentColor;padding-bottom:.6rem;margin-bottom:.6rem}.item p{margin:0;font-weight:600}
+.watch-spot {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: .85rem;
+  margin-top: .6rem;
+}
+.watch-logo {
+  width: 100%;
+  max-width: 220px; /* Increase or decrease this to resize the logo */
+  aspect-ratio: 1 / 1;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 3px solid currentColor;
+  background: #d6b235;
+  box-shadow: 0 8px 20px #0004;
+}
+.watch-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* Use 'contain' if you never want edges cropped */
+  display: block;
+}
+.watch-info {
+  display: grid;
+  gap: .35rem;
+  font-size: 1.1rem;
+}
+.watch-link {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+.watch-link:hover{opacity:.8}
+/* MOTM 3-square cards */
+.motm-head{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;margin-bottom:1.2rem}
+.motm-badge{border:2px solid var(--white);padding:.3rem .85rem;font:1rem Anton,sans-serif;letter-spacing:.04em;text-transform:uppercase}
+.motm-badge.open{background:var(--red);border-color:var(--red)}
+.motm-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.4rem}
+@media(max-width:740px){.motm-grid{grid-template-columns:1fr}}
+.pcard{background:var(--ink);border:3px solid var(--white);display:flex;flex-direction:column;transition:transform .2s}
+.pcard:hover{transform:translateY(-5px)}
+.pcard.picked{border-color:var(--red);box-shadow:0 0 0 3px var(--red)}
+.psq{position:relative;aspect-ratio:1/1;background:repeating-linear-gradient(135deg,var(--deep) 0 24px,var(--red) 24px 48px);overflow:hidden;border-bottom:3px solid var(--white)}
+.psq img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block}
+.psq .mono{width:100%;height:100%;display:grid;place-items:center;font:clamp(2.8rem,6vw,4.5rem) Anton,sans-serif;color:var(--white);text-shadow:3px 3px 0 var(--ink)}
+.pbody{padding:1.1rem;display:flex;flex-direction:column;gap:.65rem;flex:1;justify-content:space-between}
+.pname{font:1.65rem Anton,sans-serif;text-transform:uppercase;line-height:1.08;margin:0}
+.prole{color:var(--mut);font-size:.92rem;font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+.pstats{display:flex;justify-content:space-between;font-weight:700;font-variant-numeric:tabular-nums;font-size:.95rem}
+.pbar{height:10px;background:#ffffff22;border:1px solid var(--white);overflow:hidden}
+.pbar i{display:block;height:100%;background:var(--red);transition:width .35s ease}
+.pcard button{width:100%;margin-top:.3rem}
+.pcard button:disabled{opacity:.65;cursor:not-allowed}
 .pile{position:relative;height:clamp(300px,80vw,460px);max-width:700px;margin:auto}
 .pile .shot{position:absolute;left:50%;top:6%;width:42%;max-width:270px;aspect-ratio:3/4;padding:0;clip-path:none;border:5px solid var(--white);border-radius:22px;overflow:hidden;box-shadow:0 14px 34px #000a;transform:translateX(calc(-50% + var(--k)*30%)) translateY(calc(var(--k)*var(--k)*7px)) rotate(calc(var(--k)*7deg));transition:translate .2s}
 .pile .shot:hover,.pile .shot:focus-visible{translate:0 -18px;z-index:9!important}
@@ -63,6 +124,12 @@ dialog#full,dialog#project{width:100vw;max-width:100vw;height:100%;max-height:10
 table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:.6rem 0;border-bottom:1px solid #ffffff33}td+td,th+th{text-align:right}
 .chat{position:fixed;z-index:20;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;align-items:flex-end;gap:12px}
 .chat button{clip-path:none}#fab{width:62px;height:62px;border-radius:50%;padding:0;display:grid;place-items:center;box-shadow:0 8px 24px #0009;border-color:var(--white)}
+#topbtn{position:fixed;z-index:19;left:calc(16px + env(safe-area-inset-left,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));width:54px;height:54px;border-radius:50%;padding:0;clip-path:none;display:grid;place-items:center;background:var(--ink);color:var(--white);border:2px solid var(--white);box-shadow:0 8px 24px #0009;font:700 1.35rem Barlow,sans-serif;opacity:0;pointer-events:none;transform:translateY(14px);transition:opacity .25s ease,transform .25s ease,background .2s ease,border-color .2s ease}
+#topbtn.show{opacity:1;pointer-events:auto;transform:translateY(0)}
+#topbtn:hover,#topbtn:focus-visible{background:var(--red);border-color:var(--red)}
+.foot-top{margin-top:1.6rem;display:flex;justify-content:center}
+.foot-top button{clip-path:none;display:inline-flex;align-items:center;gap:.5rem;background:transparent;border-color:var(--white)}
+.foot-top button:hover,.foot-top button:focus-visible{background:var(--red);border-color:var(--red)}
 #hello,#panel{background:#fff;color:#1a0c0e;box-shadow:0 10px 32px #0009;animation:pop .3s ease-out}
 @keyframes pop{from{opacity:0;transform:translateY(12px)}}
 #hello{display:flex;align-items:center;border-radius:18px 18px 4px 18px}#hello button{background:none;border:0;color:inherit;padding:.7rem .9rem}#hello .say{font:900 1.15rem Cairo,sans-serif}
@@ -96,7 +163,6 @@ section:nth-of-type(even){background-color:#1a0c0ecc}
   color: var(--red);
   font: 1.3rem Anton, sans-serif;
 }
-
 .crest img {
   display: block;
   width: 100%;
@@ -105,18 +171,16 @@ section:nth-of-type(even){background-color:#1a0c0ecc}
   object-position: center;
 }
 </style>
+</head>
+<body>
 <div id="app"></div>
 <script>
 // ===== CONTENT: the 3 editors only change this part =====
-// Photos: put image file paths here, e.g. "photos/match1.jpg". Empty = placeholder.
-// Team logos: put the image files in a "logos" folder and write their paths here.
-// Empty = a plain initials badge. Use official images you have permission to use.
-const LOGOS={"Club Africain":"logos/club_africain.png","JS El Omrane":"logos/JSO_Logo.png"};
+const LOGOS={"Club Africain":"logos/club_africain.png","JS El Omrane":"logos/JSO_Logo.png","Café Chez Amel":"logos/chez.jpg"};
+const MAPS_URL="https://www.google.com/maps/search/?api=1&query=Caf%C3%A9+Chez+Amel+Jean-Talon+Montreal";
 const PHOTOS=["","","","",""];
-// Footer contact: put the real value in the 2nd position.
 const INFO=[["✆","","Téléphone à confirmer","Phone to be confirmed"],["✉","","Courriel à confirmer","Email to be confirmed"],["⌖","","Adresse à confirmer","Address to be confirmed"],["◎","","Réseaux sociaux à confirmer","Social accounts to be confirmed"]];
 // ===== ACADEMY FUNDRAISER: update these numbers (CAD). null = not confirmed yet =====
-// Paste the payment page link here (https://...). Empty = "coming soon" message.
 const DONATE_URL="";
 const FUND={collected:null,goal:null,updated:"",
 budget:[["Équipement sportif","Sports equipment",null],["Terrain et installations","Pitch and facilities",null],["Transport et autres","Transport and other",null]]};
@@ -124,56 +188,173 @@ const ACAD={fr:{intro:"Aidons l'académie du Club Africain : les jeunes joueurs 
 parts:[["Le projet","À compléter : ce que la cellule veut financer pour l'académie."],["Pourquoi c'est nécessaire","À compléter : les besoins confirmés par l'académie."],["Comment l'argent sera remis","À compléter : qui reçoit les fonds, quand, et les preuves qui seront publiées."],["Comment participer","À compléter : la méthode de paiement officielle."]]},
 en:{intro:"Let's help the Club Africain academy: today's young players are tomorrow's team.",got:"Collected",need:"Goal",upd:"Updated",soon:"Amounts to be confirmed. The fundraiser is not open yet.",btn:"See details",back:"Back",title:"Academy project",budget:"Budget (example categories)",
 parts:[["The project","To complete: what the group wants to fund for the academy."],["Why it is needed","To complete: the needs confirmed by the academy."],["How the money will be delivered","To complete: who receives the funds, when, and what proof will be published."],["How to take part","To complete: the official payment method."]]}};
-// ===== LIVE SHEET (optional) =====
-// Paste the three "Publish to web" CSV links from your Google Sheet. Empty = built-in content below.
-// Works only when the site is hosted online (GitHub Pages / Netlify), not in the Claude preview.
+// ===== LIVE SHEET & MOTM API =====
 const SHEET={standings:"https://docs.google.com/spreadsheets/d/e/2PACX-1vT6UE_eIKQhPJ7XWJSregAh8hPNH39fwbZSe26gSdUF_9ZGoIr8FYRtdjqIAA257_UEYAKzjLqotCX-/pub?gid=1145733137&single=true&output=csv",next:"https://docs.google.com/spreadsheets/d/e/2PACX-1vT6UE_eIKQhPJ7XWJSregAh8hPNH39fwbZSe26gSdUF_9ZGoIr8FYRtdjqIAA257_UEYAKzjLqotCX-/pub?gid=1715544775&single=true&output=csv",news:"https://docs.google.com/spreadsheets/d/e/2PACX-1vT6UE_eIKQhPJ7XWJSregAh8hPNH39fwbZSe26gSdUF_9ZGoIr8FYRtdjqIAA257_UEYAKzjLqotCX-/pub?gid=1967437545&single=true&output=csv"};
+// Paste your deployed Google Apps Script Web App URL here:
+const MOTM_API="https://script.google.com/macros/s/AKfycbz772ypY3fjWx9kewlyjbHCVAMCFAkSUpDSL5DadRw/dev";
 
-const csv=t=>{const R=[];let r=[],c="",q=false;for(let i=0;i<t.length;i++){const h=t[i];
-if(q){if(h=='"'&&t[i+1]=='"'){c+='"';i++}else if(h=='"')q=false;else c+=h}
-else if(h=='"')q=true;else if(h==","){r.push(c);c=""}else if(h=="\n"){r.push(c.replace(/\r$/,""));R.push(r);r=[];c=""}else c+=h}
-if(c||r.length){r.push(c);R.push(r)}return R.slice(1).filter(x=>x.join("").trim())};
+let MOTM={
+  matchId:"2026-12-19-ca-jso",
+  titleFR:"Club Africain vs. JS El Omrane (Ligue 1)",
+  titleEN:"Club Africain vs. JS El Omrane (Ligue 1)",
+  status:"OPEN",
+  items:[
+    {PlayerID:"p1",PlayerName:"Ghaith Zaalouni",RoleFR:"Latéral droit",RoleEN:"Right-Back",PhotoURL:"logos/zaalouni.png",Votes:0},
+    {PlayerID:"p2",PlayerName:"Saidou Khan",RoleFR:"Milieu",RoleEN:"Midfielder",PhotoURL:"logos/saidoukhan.jpg",Votes:0},
+    {PlayerID:"p3",PlayerName:"Hamza Khadhraoui",RoleFR:"Ailier",RoleEN:"Winger",PhotoURL:"",Votes:0}
+  ]
+};
+let motmMsg="";
+
+const csv=t=>{const R=[];let r=[],c="",q=false;for(let i=0;i<t.length;i++){const h=t[i];if(q){if(h=='"'&&t[i+1]=='"'){c+='"';i++}else if(h=='"')q=false;else c+=h}else if(h=='"')q=true;else if(h==","){r.push(c);c=""}else if(h=="\n"){r.push(c.replace(/\r$/,""));R.push(r);r=[];c=""}else c+=h}if(c||r.length){r.push(c);R.push(r)}return R.slice(1).filter(x=>x.join("").trim())};
 const grab=async u=>{const x=await fetch(u);if(!x.ok)throw 0;return csv(await x.text())};
+
 async function loadSheet(){let ch=false;
 try{if(SHEET.standings){const R=await grab(SHEET.standings);["league","caf"].forEach(k=>{const m=R.filter(x=>x[0]==k).sort((a,b)=>a[1]-b[1]);
 if(m.length){TABLES[k].rows=m.map(x=>[x[2],+x[3],+x[4]]);TABLES[k].date=m[0][5];TABLES[k].note=[m[0][6],m[0][7]];ch=true}})}}catch(e){}
 try{if(SHEET.next){const R=await grab(SHEET.next);if(R[0]){const x=R[0];
-C.fr.matches=[["Où regarder",x[4]||C.fr.matches[0][1]],["Prochain match",`{{vs:${x[2]}}}<strong>Club Africain vs ${x[2]}</strong><br>${x[0]}<br>${x[1]}, heure de Montréal<br><small>${x[3]}</small>`]];
-C.en.matches=[["Where to watch",x[5]||x[4]||C.en.matches[0][1]],["Next match",`{{vs:${x[2]}}}<strong>Club Africain vs ${x[2]}</strong><br>${x[0]}<br>${x[1]}, Montreal time<br><small>${x[3]}</small>`]];ch=true}}}catch(e){}
+C.fr.matches[1]=["Prochain match",`{{vs:${x[2]}}}<strong>Club Africain vs ${x[2]}</strong><br>${x[0]}<br>${x[1]}, heure de Montréal<br><small>${x[3]}</small>`];
+C.en.matches[1]=["Next match",`{{vs:${x[2]}}}<strong>Club Africain vs ${x[2]}</strong><br>${x[0]}<br>${x[1]}, Montreal time<br><small>${x[3]}</small>`];ch=true}}}catch(e){}
 try{if(SHEET.news){const R=await grab(SHEET.news);if(R.length){
 C.fr.news=R.slice(0,6).map(x=>[x[1],x[3]]);C.en.news=R.slice(0,6).map(x=>[x[2]||x[1],x[4]||x[3]]);ch=true}}}catch(e){}
 if(ch)render()}
-// ===== STANDINGS: update these numbers after each matchday =====
+
+async function loadMotm(){
+  if(!MOTM_API)return;
+  try{
+    const res=await fetch(MOTM_API);
+    const data=await res.json();
+    if(data.ok&&Array.isArray(data.items)&&data.items.length){
+      MOTM={
+        matchId:data.matchId,
+        titleFR:data.items[0].MatchTitleFR||MOTM.titleFR,
+        titleEN:data.items[0].MatchTitleEN||MOTM.titleEN,
+        status:String(data.items[0].Status||"OPEN").toUpperCase(),
+        items:data.items.slice(0,3)
+      };
+      render();
+    }
+  }catch(e){}
+}
+
+async function voteMotm(playerId){
+  const key="cm_motm_"+MOTM.matchId;
+  if(localStorage.getItem(key)){
+    motmMsg=lang=="fr"?"Vous avez déjà voté pour ce match.":"You already voted for this match.";
+    render();
+    return;
+  }
+  MOTM.items=MOTM.items.map(p=>p.PlayerID==playerId?{...p,Votes:Number(p.Votes||0)+1}:p);
+  localStorage.setItem(key,playerId);
+  motmMsg=lang=="fr"?"Vote enregistré ! Merci.":"Vote recorded! Thank you.";
+  render();
+  if(MOTM_API){
+    try{
+      await fetch(MOTM_API,{
+        method:"POST",
+        headers:{"Content-Type":"text/plain;charset=utf-8"},
+        body:JSON.stringify({matchId:MOTM.matchId,playerId})
+      });
+      await loadMotm();
+    }catch(e){}
+  }
+}
+
+// ===== STANDINGS: latest Tunisian Ligue 1 & CAF CL Group B fallback data =====
 const TABLES={
-league:{fr:"Ligue 1 tunisienne",en:"Tunisian Ligue 1",date:"2026-11-22",note:["Après la 8e journée","After matchday 8"],src:"https://www.tuniscope.com/article/445263/actualites/sport/ligue-1-tunisienne-voici-le-classement-complet-apres-le-derby-de-tunis-135616",
+league:{fr:"Ligue 1 tunisienne",en:"Tunisian Ligue 1",date:"2026-12-11",note:["Après la 9e journée","After matchday 9"],src:"https://www.sofascore.com/tournament/football/tunisia/ligue-1/1224",
 head:["#","Équipe|Team","J|P","Pts"],
-rows:[["US Ben Guerdane",8,17],["Espérance de Tunis",8,17],["Stade Tunisien",8,16],["US Monastirienne",8,15],["Club Africain",8,14],["PS Sakiet Eddaïer",8,13],["CS Sfaxien",8,13],["CA Bizertin",8,11],["JS El Omrane",8,10],["ES Métlaoui",8,9],["ES Zarzis",8,9],["Étoile du Sahel",7,8],["AS Marsa",7,7],["CS Hammam-Lif",8,5],["Olympique de Béja",8,4],["ES Hammam-Sousse",8,2]]},
-caf:{fr:"Ligue des champions CAF, groupe B",en:"CAF Champions League, Group B",date:"2026-12-06",note:["Après la 2e journée","After matchday 2"],src:"https://africatopsports.com/football/ligue-des-champions-caf-classement-de-tous-les-groupes-apres-la-2e-journee/",
+rows:[["US Ben Guerdane",10,21],["Espérance Sportive de Tunis",9,20],["US Monastir",10,19],["Stade Tunisien",9,19],["CS Sfaxien",9,16],["Club Africain",9,15],["CA Bizertin",10,15],["Progrès Sportif de Sakiet Eddaïer",10,14],["Étoile Sportive du Sahel",9,12],["JS El Omrane",9,10],["ES Métlaoui",10,10],["ES Zarzis",10,10],["AS Marsa",9,8],["CS Hammam-Lif",9,8],["Olympique de Béja",10,5],["ES Hammam-Sousse",10,2]]},
+caf:{fr:"Ligue des champions CAF, groupe B",en:"CAF Champions League, Group B",date:"2026-12-11",note:["Groupe B · Après la 2e journée","Group B · After matchday 2"],src:"https://www.cafonline.com/caf-champions-league/",
 head:["#","Équipe|Team","J|P","Pts"],
 rows:[["Zamalek SC",2,6],["Club Africain",2,3],["MC Alger",2,3],["Young Africans",2,0]]}};
+const watchCard=(l)=>
+  `<div class="watch-spot">` +
+  (LOGOS["Café Chez Amel"]?`<span class="watch-logo"><img src="${LOGOS["Café Chez Amel"]}" alt="Café Chez Amel"></span>`:"") +
+  `<div class="watch-info"><strong>Café Chez Amel — Jean-Talon</strong>` +
+  `<a class="watch-link" href="${MAPS_URL}" target="_blank" rel="noopener">${l=="fr"?"Ouvrir dans Google Maps →":"Open in Google Maps →"}</a></div></div>`;
+
 const C={
-fr:{other:"English",nav:["À propos","Matchs","Classements","Événements","Actualités","Photos","Académie","Adhérer","Contact"],
+fr:{other:"English",nav:["À propos","Matchs","Homme du match","Classements","Événements","Actualités","Photos","Académie","Adhérer","Contact"],
 tag:"Supporters du Club Africain à Montréal. Loin de Tunis, toujours ensemble.",join:"Devenir membre",
 about:"Nous sommes un groupe de supporters du Club Africain à Montréal. Notre but : vivre les matchs ensemble, soutenir l'équipe et retrouver l'ambiance de la Tunisie.",
-matches:[["Où regarder","Lieu à confirmer (nom et adresse du café)"],["Prochain match","{{vs:JS El Omrane}}<strong>Club Africain vs JS El Omrane</strong><br>Samedi 12 décembre 2026<br>7 h 00, heure de Montréal<br><small>Ligue 1 tunisienne</small>"]],
+matches:[["Où regarder",watchCard("fr")],["Prochain match","{{vs:JS El Omrane}}<strong>Club Africain vs JS El Omrane</strong><br>Samedi 12 décembre 2026<br>14 h 00 Tunis / 08 h 00 Montréal<br><small>Ligue 1 tunisienne — Stade Olympique Hammadi Agrebi, Radès</small>"]],
 events:[["Soirée match","Date et lieu à confirmer"],["Rencontre des membres","Date et lieu à confirmer"],["Projets et participation","Projets de la cellule à venir"]],
-news:[["Lancement du site","Exemple : première annonce de la cellule."]],
+news:[
+  ["Classico de Ligue 1 : le Club Africain ramène un point précieux de Sousse (1-1)","À l'issue d'un duel engagé face à l'Étoile Sportive du Sahel lors de la 9e journée, les Clubistes ont fait preuve de caractère pour décrocher un match nul mérité (1-1) à l'extérieur."],
+  ["Ligue 1 (J10) : cap sur la réception de la JS El Omrane ce samedi à Radès","Le Club Africain retrouve son public ce samedi 12 décembre à 14h00 (08h00 heure de Montréal) face à la JS El Omrane à Radès."],
+  ["Ligue des Champions CAF : choc décisif à venir contre le MC Alger dans le Groupe B","Relancé par son succès 1-0 face aux Young Africans grâce à un penalty de Zaalouni, le Club Africain prépare la réception du MC Alger le 19 décembre (17h00 Tunis / 11h00 Montréal)."]
+],
 photo:"Photo à ajouter",
 f:["Nom","Courriel","Message (facultatif)","Envoyer"],demo:"Aperçu : le formulaire n'envoie rien pour le moment.",
 contact:"Courriel et réseaux sociaux à confirmer.",foot:"Groupe de supporters. Ceci n'est pas le site officiel du Club Africain. Le nom et les marques du Club Africain appartiennent à leurs propriétaires."},
-en:{other:"Français",nav:["About","Matches","Standings","Events","News","Photos","Academy","Join","Contact"],
+en:{other:"Français",nav:["About","Matches","Player of the Match","Standings","Events","News","Photos","Academy","Join","Contact"],
 tag:"Club Africain supporters in Montreal. Far from Tunis, still together.",join:"Become a member",
 about:"We are a group of Club Africain supporters in Montreal. We want to watch matches together, back the team and bring back the feeling of Tunisia.",
-matches:[["Where to watch","Venue to be confirmed (café name and address)"],["Next match","{{vs:JS El Omrane}}<strong>Club Africain vs JS El Omrane</strong><br>Saturday, December 12, 2026<br>7:00 AM, Montreal time<br><small>Tunisian Ligue 1</small>"]],
+matches:[["Where to watch",watchCard("en")],["Next match","{{vs:JS El Omrane}}<strong>Club Africain vs JS El Omrane</strong><br>Saturday, December 12, 2026<br>2:00 PM Tunis / 8:00 AM Montreal<br><small>Tunisian Ligue 1 — Hammadi Agrebi Olympic Stadium, Radès</small>"]],
 events:[["Match night","Date and place to be confirmed"],["Members meetup","Date and place to be confirmed"],["Projects and participation","Group projects coming soon"]],
-news:[["Site launch","Example: the group's first announcement."]],
+news:[
+  ["Ligue 1 Classico: Club Africain Secures a Valuable Point in Sousse (1-1)","Following a hard-fought Matchday 9 clash against Étoile Sportive du Sahel, Club Africain showed resilience on the road to earn a well-deserved 1-1 draw."],
+  ["Ligue 1 (Matchday 10): Focus Shifts to Saturday's Home Clash vs. JS El Omrane","Club Africain returns home this Saturday, December 12 at 2:00 PM Tunis time (8:00 AM Montreal time) to host JS El Omrane in Radès."],
+  ["CAF Champions League: Decisive Group B Showdown Ahead Against MC Alger","Buoyed by a 1-0 win over Young Africans courtesy of a Zaalouni penalty, Club Africain looks ahead to hosting MC Alger on December 19 (5:00 PM Tunis / 11:00 AM Montreal)."]
+],
 photo:"Photo to add",
 f:["Name","Email","Message (optional)","Send"],demo:"Preview: the form does not send anything yet.",
 contact:"Email and social accounts to be confirmed.",foot:"Supporters group. This is not the official Club Africain website. Club Africain names and marks belong to their owners."}};
 // ===== END OF CONTENT =====
-const ids=["about","matches","standings","events","news","photos","academy","join","contact"];
+const ids=["about","matches","motm","standings","events","news","photos","academy","join","contact"];
 let lang="fr",greeted=false;
 const items=a=>'<div class="g">'+a.map(x=>`<div class="item"><h3>${x[0]}</h3><p>${x[1]}</p></div>`).join("")+'</div>';
+const initials=n=>String(n||"?").trim().split(/\s+/).slice(0,2).map(w=>w[0]?.toUpperCase()||"").join("")||"?";
+
+function renderMotmBlock(){
+  const isOpen=MOTM.status==="OPEN";
+  const votedId=localStorage.getItem("cm_motm_"+MOTM.matchId);
+  const total=MOTM.items.reduce((s,p)=>s+Number(p.Votes||0),0);
+  const mTitle=lang=="fr"?MOTM.titleFR:MOTM.titleEN;
+  const badge=isOpen
+    ?(lang=="fr"?`Vote ouvert · ${total} vote(s)`:`Voting open · ${total} vote(s)`)
+    :(lang=="fr"?"Vote fermé":"Voting closed");
+  const sub=!isOpen
+    ?(lang=="fr"?"Le vote ouvrira dès le coup de sifflet final.":"Voting opens as soon as the final whistle blows.")
+    :votedId
+      ?(lang=="fr"?"Classement en direct des supporters :":"Live supporter breakdown:")
+      :(lang=="fr"?"Choisissez votre homme du match parmi les 3 joueurs sélectionnés :":"Pick your Player of the Match from the 3 nominees:");
+
+  const cards=MOTM.items.map(p=>{
+    const v=Number(p.Votes||0);
+    const pct=total>0?Math.round(v/total*100):0;
+    const picked=votedId===p.PlayerID;
+    const dis=!isOpen||Boolean(votedId);
+    const role=lang=="fr"?p.RoleFR:p.RoleEN;
+    const img=String(p.PhotoURL||"").trim()
+      ?`<img src="${p.PhotoURL}" alt="${p.PlayerName}">`
+      :`<div class="mono">${initials(p.PlayerName)}</div>`;
+    const btnTxt=picked?(lang=="fr"?"Voté ✓":"Voted ✓"):(lang=="fr"?"Voter":"Vote");
+    return`<article class="pcard${picked?" picked":""}">
+      <div class="psq">${img}</div>
+      <div class="pbody">
+        <div>
+          <h3 class="pname">${p.PlayerName}</h3>
+          <div class="prole">${role||""}</div>
+        </div>
+        <div>
+          <div class="pstats"><span>${pct}%</span><span>${v} ${lang=="fr"?"vote(s)":"vote(s)"}</span></div>
+          <div class="pbar"><i style="width:${pct}%"></i></div>
+          <button type="button" class="motm-btn" data-pid="${p.PlayerID}" ${dis?"disabled":""}>${btnTxt}</button>
+        </div>
+      </div>
+    </article>`;
+  }).join("");
+
+  return`<div class="motm-head">
+      <div><strong>${mTitle}</strong><br><span class="n">${sub}</span></div>
+      <span class="motm-badge${isOpen?" open":""}">${badge}</span>
+    </div>
+    <div class="motm-grid">${cards}</div>
+    ${motmMsg?`<p class="n" style="margin-top:1rem;color:var(--white)">${motmMsg}</p>`:""}`;
+}
+
 function render(){
 const t=C[lang];document.documentElement.lang=lang;
 const pic=i=>PHOTOS[i]?`<img src="${PHOTOS[i]}" alt="Photo ${i+1}">`:`<span class="ph">${t.photo} ${i+1}</span>`;
@@ -198,27 +379,30 @@ app.innerHTML=`<nav><div class="w"><a class="brand" href="#">Clubistes Montréal
 <div id="menu" hidden>${ids.map((id,i)=>`<a href="#${id}">${t.nav[i]}</a>`).join("")}</div></nav>
 <header class="hero"><canvas></canvas><div class="w"><p class="ar" lang="ar" dir="rtl" style="text-align:left">النادي الإفريقي</p><h1>Clubistes<span>Montréal</span></h1><p class="t">${t.tag}</p><div class="row"><a class="btn" href="#join">${t.join}</a><a class="btn ghost" href="#matches">${t.matches[0][0]}</a></div></div></header>
 ${tick("TUNIS ➜ MONTRÉAL","")}${tick('ROUGE ET BLANC ★ <bdi lang="ar" dir="rtl" style="font-family:Cairo,sans-serif;font-weight:900">الإفريقي عقلية</bdi>',"r")}<main>`
-+sec(0,`<p class="big">${t.about}</p>`)+sec(1,items(fixVs(t.matches)))+sec(2,`${tables()}`)+sec(3,items(t.events))+sec(4,items(t.news))
-+sec(5,`<div class="pile">${PHOTOS.map((p,i)=>`<button class="shot" style="--k:${i-(PHOTOS.length-1)/2};z-index:${i}" data-i="${i}" aria-label="Photo ${i+1}">${pic(i)}</button>`).join("")}</div>
++sec(0,`<p class="big">${t.about}</p>`)+sec(1,items(fixVs(t.matches)))+sec(2,renderMotmBlock())+sec(3,`${tables()}`)+sec(4,items(t.events))+sec(5,items(t.news))
++sec(6,`<div class="pile">${PHOTOS.map((p,i)=>`<button class="shot" style="--k:${i-(PHOTOS.length-1)/2};z-index:${i}" data-i="${i}" aria-label="Photo ${i+1}">${pic(i)}</button>`).join("")}</div>
 <dialog id="gallery" aria-label="Photos"><div class="bar"><span id="count"></span><button data-a="x" aria-label="Close / Fermer">✕</button></div><div class="track">${PHOTOS.map((p,i)=>`<figure>${pic(i)}</figure>`).join("")}</div><div class="bar"><button data-a="-1" aria-label="Previous / Précédente">←</button><button data-a="1" aria-label="Next / Suivante">→</button></div></dialog>`)
-+sec(6,`<p class="big">${A.intro}</p>
++sec(7,`<p class="big">${A.intro}</p>
 <div class="fund"><p><strong>${A.got} : ${money(FUND.collected)}</strong><span>${A.need} : ${money(FUND.goal)}</span></p>
 <div class="meter" role="progressbar" aria-label="${A.got}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><i style="width:${pct}%"></i></div>
 <p><span>${FUND.updated?A.upd+" : "+FUND.updated:A.soon}</span></p></div>
 <div class="row">${give()}<button id="more" class="ghost">${A.btn}</button></div>
 <dialog id="project" aria-label="${A.title}"><div class="doc"><button id="back">← ${A.back}</button><h3>${A.title}</h3>${A.parts.map(x=>`<h4>${x[0]}</h4><p>${x[1]}</p>`).join("")}
 <h4>${A.budget}</h4><table>${FUND.budget.map(b=>`<tr><td>${b[lang=="fr"?0:1]}</td><td>${money(b[2])}</td></tr>`).join("")}<tr><th>Total</th><th>${money(FUND.goal)}</th></tr></table><p>${give()}</p></div></dialog>`)
-+sec(7,`<form><input id="n" required aria-label="${t.f[0]}" placeholder="${t.f[0]}"><input id="e" type="email" required aria-label="${t.f[1]}" placeholder="${t.f[1]}"><textarea id="m" aria-label="${t.f[2]}" placeholder="${t.f[2]}"></textarea><button>${t.f[3]}</button><p id="s" role="status">${t.demo}</p></form>`)
++sec(8,`<form><input id="n" required aria-label="${t.f[0]}" placeholder="${t.f[0]}"><input id="e" type="email" required aria-label="${t.f[1]}" placeholder="${t.f[1]}"><textarea id="m" aria-label="${t.f[2]}" placeholder="${t.f[2]}"></textarea><button>${t.f[3]}</button><p id="s" role="status">${t.demo}</p></form>`)
 +`</main><footer id="contact"><div class="w"><div class="logo" aria-hidden="true">CM</div><p>${t.tag}</p>
-<h3>Navigation</h3><ul>${ids.slice(0,-1).map((id,i)=>`<li><a href="#${id}">${t.nav[i]}</a></li>`).join("")}</ul>
-<h3>Contact</h3><ul>${INFO.map(x=>`<li><span aria-hidden="true">${x[0]}</span> ${x[1]||x[lang=="fr"?2:3]}</li>`).join("")}</ul>
-<div class="legal"><p>© 2026 Clubistes Montréal. ${lang=="fr"?"Tous droits réservés.":"All rights reserved."}</p><p>${t.foot}</p></div></div></footer>
++<h3>Navigation</h3><ul>${ids.slice(0,-1).map((id,i)=>`<li><a href="#${id}">${t.nav[i]}</a></li>`).join("")}</ul>
++<h3>Contact</h3><ul>${INFO.map(x=>`<li><span aria-hidden="true">${x[0]}</span> ${x[1]||x[lang=="fr"?2:3]}</li>`).join("")}</ul>
++<div class="foot-top"><button type="button" id="footTopBtn" aria-label="${lang=="fr"?"Haut de page":"Back to top"}">↑ ${lang=="fr"?"Haut de page":"Back to top"}</button></div>
++<div class="legal"><p>© 2026 Clubistes Montréal. ${lang=="fr"?"Tous droits réservés.":"All rights reserved."}</p><p>${t.foot}</p></div></div></footer>
+<button type="button" id="topbtn" aria-label="${lang=="fr"?"Haut de page":"Back to top"}" title="${lang=="fr"?"Haut de page":"Back to top"}">↑</button>
 <div class="chat">
 <div id="hello" hidden><button class="say" lang="ar" dir="rtl">صحّة جمعية 👋</button><button class="x" aria-label="${lang=="fr"?"Fermer":"Close"}">✕</button></div>
 <div id="panel" role="dialog" aria-label="Chat" hidden><div class="top"><span class="av">CM</span><div><b>Clubistes Montréal</b><small>${lang=="fr"?"Raccourcis":"Quick links"}</small></div><button class="x" aria-label="${lang=="fr"?"Fermer":"Close"}">✕</button></div>
 <div class="msgs"><p lang="ar" dir="rtl">صحّة جمعية 👋</p><p>${lang=="fr"?"Bienvenue ! Que cherchez-vous ?":"Welcome! What are you looking for?"}</p>
-${[1,7,6,8].map(i=>`<a href="#${ids[i]}">${t.nav[i]}</a>`).join("")}<small>${lang=="fr"?"La messagerie en direct n'est pas encore disponible.":"Live messaging is not available yet."}</small></div></div>
+${[1,2,8,7,9].map(i=>`<a href="#${ids[i]}">${t.nav[i]}</a>`).join("")}<small>${lang=="fr"?"La messagerie en direct n'est pas encore disponible.":"Live messaging is not available yet."}</small></div></div>
 <button id="fab" aria-label="Chat" aria-expanded="false"><svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor" aria-hidden="true"><path d="M4 3h16a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H9l-5 4v-4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/></svg></button></div>`;
+document.querySelectorAll(".motm-btn").forEach(b=>b.onclick=()=>voteMotm(b.dataset.pid));
 const d=document.getElementById("gallery"),tr=d.querySelector(".track");let n=0;
 const show=(i,sm)=>{n=(i+PHOTOS.length)%PHOTOS.length;tr.scrollTo({left:n*tr.clientWidth,behavior:sm?"smooth":"instant"});label()};
 const label=()=>d.querySelector("#count").textContent=`${n+1} / ${PHOTOS.length}`;
@@ -240,12 +424,43 @@ fab.onclick=()=>chat(pn.hidden);hi.querySelector(".say").onclick=()=>chat(true);
 pn.querySelector(".x").onclick=()=>chat(false);pn.querySelectorAll("a").forEach(a=>a.onclick=()=>chat(false));
 pn.onkeydown=e=>{if(e.key=="Escape")chat(false)};
 if(!greeted)setTimeout(()=>{if(!greeted)document.getElementById("hello").hidden=false},900);
+const topBtn=document.getElementById("topbtn"),footTopBtn=document.getElementById("footTopBtn");
+const goTop=()=>window.scrollTo({top:0,behavior:"smooth"});
+topBtn.onclick=goTop;footTopBtn.onclick=goTop;
+const toggleTopBtn=()=>topBtn.classList.toggle("show",window.scrollY>450);
+window.onscroll=toggleTopBtn;toggleTopBtn();
 const fl=document.getElementById("full");document.getElementById("fullbtn").onclick=()=>fl.showModal();document.getElementById("fullx").onclick=()=>fl.close();
 // tifo: a crowd of red and white cards
 const c=document.querySelector("canvas"),x=c.getContext("2d");c.width=c.offsetWidth;c.height=c.offsetHeight;
 for(let j=0;j<c.height;j+=18)for(let i=0;i<c.width;i+=18){x.fillStyle=((i+j)/90|0)%2?"#fff":"#e0122f";x.globalAlpha=Math.random()*(i/c.width);x.fillRect(i,j,14,14)}
 document.getElementById("lang").onclick=()=>{lang=lang=="fr"?"en":"fr";render()};
-document.querySelector("form").onsubmit=e=>{e.preventDefault();document.getElementById("s").textContent=C[lang].demo};
+document.querySelector("form").onsubmit=async e=>{
+  e.preventDefault();
+  const sEl=document.getElementById("s");
+  const name=document.getElementById("n").value.trim();
+  const email=document.getElementById("e").value.trim();
+  const message=document.getElementById("m").value.trim();
+  if(!MOTM_API){sEl.textContent=C[lang].demo;return;}
+  sEl.textContent=lang=="fr"?"Envoi en cours...":"Sending...";
+  try{
+    await fetch(MOTM_API,{
+      method:"POST",
+      headers:{"Content-Type":"text/plain;charset=utf-8"},
+      body:JSON.stringify({action:"subscribe",name,email,message,lang:lang.toUpperCase()})
+    });
+    e.target.reset();
+    sEl.textContent=lang=="fr"
+      ?"Inscription enregistrée ! Vous recevrez l'alerte de vote après chaque match."
+      :"You're subscribed! You'll get the voting alert after each match.";
+  }catch(err){
+    sEl.textContent=lang=="fr"
+      ?"Erreur lors de l'inscription. Réessayez."
+      :"Could not save signup. Please try again.";
+  }
+};
 }
-const app=document.getElementById("app");render();loadSheet();
+const app=document.getElementById("app");render();loadSheet();loadMotm();
+setInterval(loadMotm,15000);
 </script>
+</body>
+</html>
